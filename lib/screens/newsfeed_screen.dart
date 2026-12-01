@@ -19,11 +19,71 @@ class NewsfeedScreen extends StatelessWidget {
           userName: 'Tony Stark',
           profileImage: 'assets/images/tony stark.jpg',
           postContent: 'ORE WA DOOM DA. #DOOMSDAY IS HERE #DECEMBER 17, 2026',
-          date: 'dec 17, 2026',
+          date: 'Dec 17, 2026',
           numOfLikes: 3000,
           hasImage: true,
+          imagePath: 'assets/images/iron_man.jpg',
+        ),
+        NewsfeedCard(
+          userName: 'Natasha Romanoff',
+          profileImage: 'assets/images/nat.jpg',
+          postContent: 'Training day. Nobody keeps up.',
+          date: '25 mins ago',
+          numOfLikes: 48200,
+          hasImage: true, // placeholder
+        ),
+        NewsfeedCard(
+          userName: 'Bruce Banner',
+          profileImage: 'assets/images/bruce.jpg',
+          postContent: 'Lab results are in. Staying calm. Mostly.',
+          date: '2 hrs ago',
+          numOfLikes: 870,
+        ),
+        NewsfeedCard(
+          userName: 'Thor Odinson',
+          profileImage: 'assets/images/thor.jpg',
+          postContent: 'Another! *throws coffee mug*',
+          date: '5 hrs ago',
+          numOfLikes: 255000,
+          hasImage: true, // placeholder
+        ),
+        NewsfeedCard(
+          userName: 'Peter Parker',
+          profileImage: 'assets/images/pete.jpg',
+          postContent: 'Finished my finals AND saved Queens today.',
+          date: '9 hrs ago',
+          numOfLikes: 12,
+        ),
+        NewsfeedCard(
+          userName: 'Wanda Maximoff',
+          profileImage: 'assets/images/wanda.jpg',
+          postContent: 'Rewatching old sitcoms this weekend.',
+          date: 'Yesterday',
+          numOfLikes: 67400,
+        ),
+        NewsfeedCard(
+          userName: 'Clint Barton',
+          profileImage: 'assets/images/clint.jpg',
+          postContent: 'Farm life update: the tractor finally works.',
+          date: 'Nov 29, 2026',
+          numOfLikes: 430,
+          hasImage: true, // placeholder
+        ),
+        NewsfeedCard(
+          userName: 'Sam Wilson',
+          profileImage: 'assets/images/sam.jpg',
+          postContent: 'On your left.',
+          date: 'Nov 27, 2026',
+          numOfLikes: 98100,
+        ),
+        NewsfeedCard(
+          userName: 'Carol Danvers',
+          profileImage: 'assets/images/carol.jpg',
+          postContent: 'Back on Earth for a bit. Who wants lunch?',
+          date: 'Nov 20, 2026',
+          numOfLikes: 5,
         ),
       ],
-    ); // ListView
+    );
   }
 }

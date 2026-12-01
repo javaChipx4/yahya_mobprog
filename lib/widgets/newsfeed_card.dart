@@ -4,12 +4,13 @@ import 'package:yahya_mobprog/constants.dart';
 import 'package:yahya_mobprog/widgets/custom_text.dart';
 
 class NewsfeedCard extends StatelessWidget {
-  final String userName;
+    final String userName;
   final String profileImage;
   final String postContent;
   final String date;
-  final int? numOfLikes;
-  final bool? hasImage;
+  final int numOfLikes;
+  final bool hasImage;
+  final String? imagePath;
 
   const NewsfeedCard({
     super.key,
@@ -17,8 +18,9 @@ class NewsfeedCard extends StatelessWidget {
     required this.profileImage,
     required this.postContent,
     required this.date,
-    this.numOfLikes,
-    this.hasImage,
+    this.numOfLikes = 0,
+    this.hasImage = false,
+    this.imagePath,
   });
 
   @override
@@ -83,16 +85,25 @@ class NewsfeedCard extends StatelessWidget {
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            if (hasImage == true)
+                        if (hasImage)
               ClipRRect(
                 borderRadius: BorderRadius.circular(4),
                 child: AspectRatio(
                   aspectRatio: 1.9,
-                  child: Image.asset(
-                    'assets/images/iron_man.jpg',
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
+                  child: imagePath != null
+                      ? Image.asset(
+                          imagePath!,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        )
+                      : Container(
+                          color: Colors.grey[300],
+                          child: const Icon(
+                            Icons.image,
+                            size: 60,
+                            color: Colors.grey,
+                          ),
+                        ),
                 ),
               ),
             Row(

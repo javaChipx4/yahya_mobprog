@@ -23,7 +23,7 @@ flutter:
     - family: Klavika
       fonts:
         - asset: assets/fonts/KlavikaBoldBold.otf
-    - family: frutiger
+    - family: Frutiger
       fonts:
         - asset: assets/fonts/FrutigerLTStd-Roman.otf
   uses-material-design: true

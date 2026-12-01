@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:yahya_mobprog/constants.dart';
 import 'package:yahya_mobprog/screens/home_screen.dart';
 import 'package:yahya_mobprog/screens/newsfeed_screen.dart';
+import 'package:yahya_mobprog/screens/notification_screen.dart';
 
 void main() {
   runApp(const MainApp());
@@ -19,11 +21,16 @@ class MainApp extends StatelessWidget {
       builder: (context, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Facebook Replication',
+          title: 'Facebook Clone App',
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: fbPrimary),
+            useMaterial3: true,
+          ),
           initialRoute: '/home',
           routes: {
-            '/newsfeed': (context) => const NewsfeedScreen(),
             '/home': (context) => const HomeScreen(),
+            '/newsfeed': (context) => const NewsfeedScreen(),
+            '/notifications': (context) => const NotificationScreen(),
           },
         );
       },
