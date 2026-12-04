@@ -1,18 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:yahya_mobprog/constants.dart';
 import 'package:yahya_mobprog/widgets/custom_text.dart';
 
-class NotificationWidget extends StatelessWidget {
-  const NotificationWidget({
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
+    this.image,
   });
 
   final String name;
   final String post;
   final String description;
+  final String? image; // asset path, network url, or empty
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +23,7 @@ class NotificationWidget extends StatelessWidget {
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          const Icon(Icons.person),
+          avatar(image, 20),
           SizedBox(width: ScreenUtil().setSp(10)),
           Expanded(
             child: Column(

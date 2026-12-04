@@ -3,19 +3,19 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:yahya_mobprog/constants.dart';
 import 'package:yahya_mobprog/widgets/custom_text.dart';
 
-class NewsfeedCard extends StatelessWidget {
-    final String userName;
-  final String profileImage;
+class PostCard extends StatelessWidget {
+  final String userName;
+  final String? profileImage; // asset, network url, or empty
   final String postContent;
   final String date;
   final int numOfLikes;
   final bool hasImage;
-  final String? imagePath;
+  final String? imagePath; // asset or network url
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
-    required this.profileImage,
+    this.profileImage,
     required this.postContent,
     required this.date,
     this.numOfLikes = 0,
@@ -42,10 +42,7 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                CircleAvatar(
-                  radius: 18,
-                  backgroundImage: AssetImage(profileImage),
-                ),
+                avatar(profileImage, 18),
                 SizedBox(width: screenUtilWidth),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,25 +82,21 @@ class NewsfeedCard extends StatelessWidget {
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-                        if (hasImage)
+            if (hasImage)
               ClipRRect(
                 borderRadius: BorderRadius.circular(4),
                 child: AspectRatio(
                   aspectRatio: 1.9,
-                  child: imagePath != null
-                      ? Image.asset(
-                          imagePath!,
-                          width: double.infinity,
-                          fit: BoxFit.cover,
-                        )
-                      : Container(
+                  child: (imagePath == null || imagePath!.isEmpty)
+                      ? Container(
                           color: Colors.grey[300],
                           child: const Icon(
                             Icons.image,
                             size: 60,
                             color: Colors.grey,
                           ),
-                        ),
+                        )
+                      : loadImage(imagePath),
                 ),
               ),
             Row(
@@ -115,13 +108,13 @@ class NewsfeedCard extends StatelessWidget {
                     color: fbPrimary,
                   ),
                 ),
-                Expanded(
+                const Expanded(
                   child: _PostActionButton(
                     icon: Icons.comment,
                     label: 'Comment',
                   ),
                 ),
-                Expanded(
+                const Expanded(
                   child: _PostActionButton(icon: Icons.redo, label: 'Share'),
                 ),
               ],
@@ -157,10 +150,14 @@ class NewsfeedCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                        _CommentActionIcon(icon: Icons.camera_alt_outlined),
-                        _CommentActionIcon(icon: Icons.emoji_emotions_outlined),
-                        _CommentActionIcon(icon: Icons.photo_library_outlined),
-                        _CommentActionIcon(icon: Icons.gif),
+                        const _CommentActionIcon(icon: Icons.camera_alt_outlined),
+                        const _CommentActionIcon(
+                          icon: Icons.emoji_emotions_outlined,
+                        ),
+                        const _CommentActionIcon(
+                          icon: Icons.photo_library_outlined,
+                        ),
+                        const _CommentActionIcon(icon: Icons.gif),
                       ],
                     ),
                   ),

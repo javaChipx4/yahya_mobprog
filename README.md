@@ -1,16 +1,17 @@
-# Abinjer — Facebook Replication (Flutter)
+## Lab Activity 3: Discussion
 
-## Lab Activity 2: Discussion
+I added `profile_screen.dart` and `custom_button.dart`, renamed `newsfeed_card.dart` to `post_card.dart` and `notification_widget.dart` to `custom_info.dart`, and updated all the imports.
 
-Posts. I added 10 posts using the `NewsfeedCard` widget in `newsfeed_screen.dart`. Each post has its own number of likes and its own date. I added an `imagePath` parameter so a post can show a real image (`hasImage: true` with a path), a grey placeholder (`hasImage: true` without a path), or no image at all.
+Profile screen. It has a cover photo, a profile picture, my name, the number of followers and following, and Follow and Message buttons made with `CustomButton`. Below that, a `TabBar` with `TabBarView` switches between Posts, About and Photos. I used `NestedScrollView` so the header scrolls away together with the tab content.
 
-Notifications. I created `notification_widget.dart` for a single notification row and `notification_screen.dart` for the list. The screen uses `List.generate` to create 20 notifications and `ListView.builder` to show them in a scrollable list with a `Divider` between rows.
+- Posts tab: reuses `PostCard` to show wall posts.
+- About tab: a list of rows about me (school, interests, location).
+- Photos tab: a `GridView.builder` with 3 columns.
 
-Other enhancements. The AppBar title changes based on the selected tab (Abinjer, Notifications, Profile). I added a third BottomNavigationBar item (Profile), changed the app name to "Abinjer", and changed the color palette in `constants.dart`.
+Asset and network images. I made a `loadImage()` helper in `constants.dart`. If the path starts with `http` it uses `Image.network`, otherwise `Image.asset`. If the value is empty or the image fails to load, it shows `avatar.jpg` instead. `PostCard`, `CustomInfo` and the profile screen all use it.
 
 Challenges.
-1. Tapping Notifications did nothing because the `PageView` only had `NewsfeedScreen`. I added `NotificationScreen` and a Profile page to the `PageView` children.
-2. Twenty notifications in a `Column` overflowed the screen. I used `ListView.builder` so the list scrolls.
-3. Long notification text overflowed the `Row`. I wrapped the text `Column` in `Expanded`.
-4. With three nav items, the bar switched to shifting mode and the icons looked wrong. I set `type: BottomNavigationBarType.fixed`.
-5. `numOfLikes` could be null and showed the word "null". I gave it a default value of `0`.
+
+1. A `TabBarView` inside a normal scroll view has no height. `NestedScrollView` fixes this.
+2. A network image that fails to load shows a red error. I added `errorBuilder` to fall back to the asset image.
+3. After renaming the files, old imports broke. I updated them in every screen.
