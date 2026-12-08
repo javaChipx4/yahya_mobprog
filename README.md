@@ -1,17 +1,14 @@
-## Lab Activity 3: Discussion
+## Lab Activity 4A: Discussion
 
-I added `profile_screen.dart` and `custom_button.dart`, renamed `newsfeed_card.dart` to `post_card.dart` and `notification_widget.dart` to `custom_info.dart`, and updated all the imports.
+I added `detail_screen.dart` and made posts and notifications clickable.
 
-Profile screen. It has a cover photo, a profile picture, my name, the number of followers and following, and Follow and Message buttons made with `CustomButton`. Below that, a `TabBar` with `TabBarView` switches between Posts, About and Photos. I used `NestedScrollView` so the header scrolls away together with the tab content.
+Clickable PostCard. I wrapped the card content in an `InkWell`. On tap it uses `Navigator.push` with `MaterialPageRoute` to open `DetailScreen`, and passes the post's name, profile picture, content, date, likes and image through the constructor.
 
-- Posts tab: reuses `PostCard` to show wall posts.
-- About tab: a list of rows about me (school, interests, location).
-- Photos tab: a `GridView.builder` with 3 columns.
+Notification image. `CustomInfo` shows the image (asset or network) if there is one, and a person icon if the image is empty. It also has an `onTap`, so a notification opens the same detail screen.
 
-Asset and network images. I made a `loadImage()` helper in `constants.dart`. If the path starts with `http` it uses `Image.network`, otherwise `Image.asset`. If the value is empty or the image fails to load, it shows `avatar.jpg` instead. `PostCard`, `CustomInfo` and the profile screen all use it.
+Like button on DetailScreen. `DetailScreen` is a `StatefulWidget` that keeps the like count in a variable (`_likes`) starting from the post's number of likes. Each tap on Like calls `setState(() => _likes++)`, so the number goes up on screen.
 
 Challenges.
-
-1. A `TabBarView` inside a normal scroll view has no height. `NestedScrollView` fixes this.
-2. A network image that fails to load shows a red error. I added `errorBuilder` to fall back to the asset image.
-3. After renaming the files, old imports broke. I updated them in every screen.
+1. The detail screen needs the post's data. I passed the values through the constructor instead of rebuilding the post.
+2. The like count has to change on screen, so `DetailScreen` had to be stateful.
+3. The `InkWell` splash didn't show on the notification list. I wrapped the list in `Material` instead of a plain `Container`.
