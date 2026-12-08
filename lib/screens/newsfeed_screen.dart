@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:yahya_mobprog/widgets/post_card.dart';
+import 'package:yahya_mobprog/constants.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -30,7 +31,8 @@ class NewsfeedScreen extends StatelessWidget {
           postContent: 'Training day. Nobody keeps up.',
           date: '25 mins ago',
           numOfLikes: 48200,
-          hasImage: true, // no path -> grey placeholder
+          hasImage: true,
+          imagePath: 'assets/images/nat.jpg',
         ),
         PostCard(
           userName: 'Bruce Banner',
@@ -46,6 +48,7 @@ class NewsfeedScreen extends StatelessWidget {
           date: '5 hrs ago',
           numOfLikes: 255000,
           hasImage: true,
+          imagePath: 'assets/images/iron_man.jpg',
         ),
         PostCard(
           userName: 'Peter Parker',
@@ -53,6 +56,8 @@ class NewsfeedScreen extends StatelessWidget {
           postContent: 'Finished my finals AND saved Queens today.',
           date: '9 hrs ago',
           numOfLikes: 12,
+          hasImage: true,
+          imagePath: 'assets/images/iron_man.jpg',
         ),
         PostCard(
           userName: 'Wanda Maximoff',

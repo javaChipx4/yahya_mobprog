@@ -6,9 +6,10 @@ const Color fbDarkPrimary = Color(0xFF1E0B4D);
 const Color fbLightPrimary = Color(0xFFB9A3F5);
 const Color fbTextColorWhite = Color(0xFFF3EEFF);
 
-const String appName = 'Avinger'; // change to your app name
-const String profileName = 'Mowamad Yahya'; // change to your name
+const String appName = 'Avinger';
+const String profileName = 'Mowamad Yahya';
 const String fallbackImage = 'assets/images/avatar.jpg';
+const String postImagePlaceholder = 'assets/images/post_image.jpg';
 
 /// Loads an asset image or a network image (starts with http).
 /// Empty/null or a failed load shows the fallback image.

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:yahya_mobprog/constants.dart';
+import 'package:yahya_mobprog/screens/detail_screen.dart';
 import 'package:yahya_mobprog/widgets/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
@@ -9,7 +10,7 @@ class NotificationScreen extends StatefulWidget {
   State<NotificationScreen> createState() => _NotificationScreenState();
 }
 
-// empty -> fallback, asset, or network image
+// empty -> person icon, asset, or network image
 String _imageFor(int i) {
   if (i % 3 == 0) return '';
   if (i % 3 == 1) return 'assets/images/avatar.jpg';
@@ -30,19 +31,34 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return Material(
       color: Colors.white,
-      width: ScreenUtil().screenWidth,
       child: ListView.builder(
         itemCount: notifications.length,
         itemBuilder: (context, index) {
+          final item = notifications[index];
           return Column(
             children: [
               CustomInfo(
-                name: notifications[index]['name']!,
-                post: notifications[index]['post']!,
-                description: notifications[index]['description']!,
-                image: notifications[index]['image'],
+                name: item['name']!,
+                post: item['post']!,
+                description: item['description']!,
+                image: item['image'],
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DetailScreen(
+                        userName: item['name']!,
+                        profileImage: item['image'],
+                        postContent: item['post']!,
+                        date: 'Dec 9, 2026',
+                        numOfLikes: 0,
+                        imagePath: 'assets/images/iron_man.jpg',
+                      ),
+                    ),
+                  );
+                },
               ),
               const Divider(),
             ],
